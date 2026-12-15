@@ -1,0 +1,99 @@
+name: Build and test
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plasma:
+    runs-on: ubuntu-latest
+    container: debian:trixie-slim
+    timeout-minutes: 15
+    steps:
+      - name: Install Qt 6 and the Plasma D-Bus QML module
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git python3 \
+            qt6-declarative-dev-tools qt6-qpa-plugins qml6-module-qttest \
+            qml6-module-qtquick qml6-module-qtquick-window qml6-module-qtqml-workerscript
+          cd /tmp
+          apt-get download plasma-workspace
+          dpkg-deb -x plasma-workspace_*.deb /tmp/plasma
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Configure release source
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            python3 tools/channel.py "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME"
+          else
+            python3 tools/channel.py "$GITHUB_REPOSITORY"
+          fi
+      - name: Test feed, map and archive
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QT_QUICK_BACKEND: software
+          QML_IMPORT_PATH: /tmp/plasma/usr/lib/x86_64-linux-gnu/qt6/qml
+        run: /usr/lib/qt6/bin/qmltestrunner -input tests
+      - run: python3 tests/test_sounds.py
+      - run: python3 tests/test_updates.py
+      - run: python3 tools/build.py kde source
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KDE-and-source
+          if-no-files-found: error
+          path: |
+            dist/*.plasmoid
+            dist/Tryvoha-Source-*.zip
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Configure release source
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            python tools/channel.py $env:GITHUB_REPOSITORY $env:GITHUB_REF_NAME
+          } else {
+            python tools/channel.py $env:GITHUB_REPOSITORY
+          }
+      - name: Package Qt desktop client and run a startup test
+        run: python tools/build.py windows test-windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows
+          path: dist/Tryvoha-Windows-*.zip
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [plasma, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Publish the tested archives as one stable GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          version="${GITHUB_REF_NAME#v}"
+          cd artifacts
+          set -- "tryvoha-$version.plasmoid" "Tryvoha-Windows-$version.zip" "Tryvoha-Source-$version.zip"
+          sha256sum "$@" > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" "$@" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --verify-tag --title "Tryvoha $GITHUB_REF_NAME" --generate-notes

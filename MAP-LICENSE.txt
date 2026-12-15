@@ -1,0 +1,13 @@
+Межі на мапі
+
+Джерело геометрії — ДНВП «Картографія» (State Scientific Production Enterprise
+“Kartographia”), OCHA Ukraine та OCHA Field Information Services Section.
+Ukraine – Subnational Administrative Boundaries (COD-AB), version 01, ADM2,
+1 вересня 2025 року. Ідентифікатор набору даних HDX — cod-ab-ukr.
+
+Ліцензія на картографічні дані — CC BY 3.0 IGO.
+https://creativecommons.org/licenses/by/3.0/igo/
+Межі перепроєктовано, спрощено й округлено для відображення в малому вікні.
+Райони Криму об'єднано відповідно до покриття джерела сповіщень. Межі мають
+довідковий характер. Автори вихідних даних не надають і не підтверджують
+статуси тривог та не схвалювали цей віджет.

@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "ua.airwatch.plasma",
+        "Name": "Повітряна тривога",
+        "Description": "Мапа подій, сповіщення про тривоги, графіки й нагадування про відключення світла.",
+        "Icon": "notifications",
+        "Category": "Online Services",
+        "Version": "1.8.0",
+        "License": "MIT",
+        "Authors": [
+            {
+                "Name": "itz.dmtro"
+            }
+        ]
+    },
+    "X-Tryvoha-Repository": "qweblest/TryvogaSvitlo",
+    "X-Plasma-API-Minimum-Version": "6.3"
+}

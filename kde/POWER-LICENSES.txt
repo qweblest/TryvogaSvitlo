@@ -1,0 +1,81 @@
+Ліцензії даних про відключення та довідника міст
+
+OE_OUTAGE_DATA LICENSE
+
+Copyright (c) 2026 Yaroslav Tsybulskyi
+
+Permission is granted to use, copy, modify, and distribute the original materials of this repository, including its data compilations and parser code, subject to the following conditions:
+
+1. ATTRIBUTION
+
+Any project, website, application, or service using data from this repository must provide visible attribution containing:
+
+- Source repository: https://github.com/yaroslav2901/OE_OUTAGE_DATA
+- Telegram feedback chat: https://t.me/OUTAGE_CHAT
+
+2. FEEDBACK
+
+Projects using this data must provide their users with access to the Telegram feedback chat so that inaccuracies, incorrect outage schedules, and parser errors can be reported.
+
+3. THIRD-PARTY DATA
+
+This license does not claim ownership of information originating from electricity distribution system operators (Oblenergo) or other third-party sources. Such information remains subject to the rights and applicable terms of its respective sources.
+
+4. DISCLAIMER
+
+The materials are provided "AS IS", without warranties of any kind, express or implied.
+
+The author is not responsible for inaccuracies, missing information, delays, or consequences resulting from the use of this data.
+
+5. SCOPE
+
+This license applies only to original materials and rights that the repository author is legally entitled to license. It does not override third-party rights or applicable laws.
+
+КАТОТТГ
+
+MIT License
+
+Copyright (c) 2025 suprun
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+outage-data-ua
+
+MIT License
+
+Copyright (c) 2025 Alexander Tartmin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

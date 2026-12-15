@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+    <kcfgfile name=""/>
+    <group name="General">
+        <entry name="look" type="String"><default>map</default></entry>
+        <entry name="surface" type="String"><default>#161d29</default></entry>
+        <entry name="accent" type="String"><default>#58d8cd</default></entry>
+        <entry name="alertSound" type="Bool"><default>true</default></entry>
+        <entry name="powerSound" type="Bool"><default>true</default></entry>
+        <entry name="area" type="String"><default></default></entry>
+        <entry name="mapOptions" type="String"><default></default></entry>
+        <entry name="onlyMyGroup" type="Bool"><default>false</default></entry>
+        <entry name="electricity" type="String"><default></default></entry>
+        <entry name="remindMinutes" type="Int"><default>0</default></entry>
+        <entry name="lastReminder" type="String"><default></default></entry>
+        <entry name="notify" type="Bool"><default>true</default></entry>
+        <entry name="labels" type="Bool"><default>true</default></entry>
+        <entry name="light" type="Bool"><default>false</default></entry>
+    </group>
+</kcfg>
